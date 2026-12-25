@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فعالية يوم الخميس — من إعداد وتقديم عماد</title>
+  <style>
+    /* =====================================================================
+       متغيرات التصميم والألوان الدافئة لأجواء مساء الخميس العائلية
+       ===================================================================== */
+    :root {
+      --bg-cream: #faf6ef;
+      --bg-warm: #f3ece0;
+      --surface: #ffffff;
+      --surface-soft: #fdfaf5;
+      --emerald: #0f5132;
+      --emerald-dark: #093520;
+      --emerald-soft: #e7f3ec;
+      --gold: #c2921e;
+      --gold-dark: #8c650b;
+      --gold-soft: #fdf4dc;
+      --sky-soft: #e8f3fb;
+      --sky-ink: #12486b;
+      --rose-soft: #fdecec;
+      --rose-ink: #9f1d27;
+      --ink: #19221d;
+      --muted: #59675f;
+      --border: #e5dcc9;
+      --shadow-lg: 0 18px 42px -16px rgba(15, 81, 50, 0.16), 0 6px 18px -6px rgba(25, 34, 29, 0.07);
+      --shadow-sm: 0 6px 16px -6px rgba(25, 34, 29, 0.08);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-main: "Tajawal", "Cairo", "Noto Kufi Arabic", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-main);
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(194, 146, 30, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(15, 81, 50, 0.11), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(194, 146, 30, 0.09), transparent 46%);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 26px 22px 44px;
+      }
+    }
+
+    /* =====================================================================
+       الرأس العلوي واللافتة التعريفية بعماد والهدف الترفيهي
+       ===================================================================== */
+    .top-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #fde9a9;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      line-height: 1.25;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 25px;
+      }
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .purpose-banner {
+      background: linear-gradient(90deg, var(--emerald-soft), var(--gold-soft));
+      border: 1px solid #e2cb8d;
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    .purpose-tag {
+      background: var(--surface);
+      color: var(--gold-dark);
+      border: 1px solid #e8d298;
+      border-radius: var(--radius-pill);
+      padding: 3px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       شريط التنبيهات داخل الصفحة (بديل آمن عن alert)
+       ===================================================================== */
+    .toast-bar {
+      background: var(--emerald-dark);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .toast-bar[hidden] {
+      display: none;
+    }
+
+    .toast-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       البطاقات الرئيسية والحركة السلسة
+       ===================================================================== */
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeSlideUp 0.32s ease-out;
+    }
+
+    @media (min-width: 640px) {
+      .game-card {
+        padding: 30px 28px;
+      }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =====================================================================
+       الأزرار والنماذج والحقول
+       ===================================================================== */
+    .btn {
+      font-family: var(--font-main);
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+      min-height: 46px;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-dark));
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.95;
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1.5px solid #e2c26b;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: #fae8b8;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid #d5cbb7;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .text-input,
+    .number-input {
+      width: 100%;
+      font-family: var(--font-main);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 2px solid #dcd2be;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .text-input:focus,
+    .number-input:focus {
+      border-color: var(--emerald);
+      background: var(--surface);
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid #d8cdb7;
+      background: var(--surface-soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    /* =====================================================================
+       صندوق رسالة الدعوة للقروب وملاحظة مشاركة الرابط المباشر
+       ===================================================================== */
+    .invite-box {
+      margin-top: 16px;
+      background: var(--surface-soft);
+      border: 1.5px dashed #cbb886;
+      border-radius: var(--radius-lg);
+      padding: 15px;
+    }
+
+    .invite-box[hidden] {
+      display: none;
+    }
+
+    .invite-preview {
+      white-space: pre-line;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin: 10px 0 12px;
+    }
+
+    .helper-note {
+      margin-top: 18px;
+      background: var(--sky-soft);
+      border: 1px solid #bdd9ef;
+      color: var(--sky-ink);
+      border-radius: var(--radius-lg);
+      padding: 13px 15px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       شريط التقدم وأسئلة الاختيارات وتحديات أوجد الاختلاف
+       ===================================================================== */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      width: 100%;
+      background: var(--bg-warm);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--emerald));
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    .q-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .cat-religious {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: #b9dec8;
+    }
+
+    .cat-spot {
+      background: var(--sky-soft);
+      color: var(--sky-ink);
+      border-color: #c2ddf2;
+    }
+
+    .cat-historical {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border-color: #e6cb86;
+    }
+
+    .hint-box {
+      background: var(--gold-soft);
+      border: 1px solid #e4c678;
+      color: #4f3804;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    @media (min-width: 640px) {
+      .question-text {
+        font-size: 23px;
+      }
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      font-family: var(--font-main);
+      text-align: right;
+      background: var(--surface-soft);
+      border: 2px solid #dfd5c1;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .option-btn.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--bg-warm);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    /* مشاهد أوجد الاختلاف التفاعلية */
+    .scenes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .scenes-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .scene-panel {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .scene-panel.interactive {
+      border-color: #8cc5a5;
+    }
+
+    .scene-header {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-warm);
+      color: var(--ink);
+    }
+
+    .scene-panel.interactive .scene-header {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+    }
+
+    .scene-svg {
+      display: block;
+      width: 100%;
+      height: 215px;
+      user-select: none;
+    }
+
+    .hotspot-group {
+      cursor: pointer;
+    }
+
+    .spot-feedback {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .spot-feedback.good {
+      background: var(--emerald-soft);
+      border-color: #9dd4b5;
+      color: var(--emerald-dark);
+    }
+
+    .spot-feedback.try-again {
+      background: var(--rose-soft);
+      border-color: #f3b8be;
+      color: var(--rose-ink);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--bg-warm);
+    }
+
+    /* =====================================================================
+       شاشة الختام والنتائج وتفصيل الأقسام الثلاثة
+       ===================================================================== */
+    .result-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .result-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .score-box {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 22px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .score-number {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      line-height: 1.1;
+    }
+
+    .prediction-card {
+      background: var(--gold-soft);
+      border: 1.5px solid #e2c26b;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .prediction-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prediction-status {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--surface);
+      color: var(--gold-dark);
+      border: 1px solid #dfc06c;
+    }
+
+    .emad-closing {
+      margin: 10px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed #d6b663;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .breakdown-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .breakdown-tile {
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .breakdown-tile.rel {
+      background: var(--emerald-soft);
+      border-color: #bfe1cd;
+    }
+
+    .breakdown-tile.spt {
+      background: var(--sky-soft);
+      border-color: #c2ddf2;
+    }
+
+    .breakdown-tile.his {
+      background: var(--gold-soft);
+      border-color: #e6cb86;
+    }
+
+    .breakdown-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .review-item {
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .review-item.ok {
+      border-color: #b5dec6;
+      background: #f5fbf7;
+    }
+
+    .review-item.no {
+      border-color: #f2c0c5;
+      background: #fff8f8;
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. الرأس العلوي واللافتة التعريفية بعماد والهدف الترفيهي -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-identity">
+          <div class="brand-badge" aria-hidden="true">🌙</div>
+          <div>
+            <h1 class="brand-title">فعالية يوم الخميس</h1>
+            <p class="brand-subtitle">إعداد وتقديم: عماد • 15 فقرة (5 دينية • 5 أوجد الاختلاف • 5 تاريخية)</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-gold"
+          onclick="toggleOrCopyInviteBox()"
+        >
+          <span>📲</span>
+          <span>نسخ رسالة قروب العائلة</span>
+        </button>
+      </div>
+
+      <div class="purpose-banner">
+        <span>✨ أهلاً بكم في فعالية يوم الخميس من تقديم <strong>عماد</strong></span>
+        <span class="purpose-tag">😄 للوناسة والترفيه مع العائلة</span>
+      </div>
+
+      <!-- صندوق رسالة الدعوة للقروب مع إمكانية عرضها ونسخها بضغطة واحدة -->
+      <div id="inviteBox" class="invite-box" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14px;color:var(--emerald-dark);">رسالة جاهزة لقروب العائلة:</strong>
+          <button type="button" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:13px;" onclick="copyFamilyInviteMessage()">
+            نسخ رسالة قروب العائلة
+          </button>
+        </div>
+        <div id="inviteTextPreview" class="invite-preview"></div>
+      </div>
+
+      <!-- شريط تنبيه مخصص (بدون alert) -->
+      <div id="toastBar" class="toast-bar" role="status" aria-live="polite" hidden>
+        <span id="toastText"></span>
+        <button type="button" class="toast-close" onclick="hideToast()" aria-label="إغلاق التنبيه">✕</button>
+      </div>
+    </header>
+
+    <!-- المحتوى المتغير للشاشات الثلاث -->
+    <main id="mainContent"></main>
+
+    <footer class="app-footer">
+      فعالية يوم الخميس • إعداد وتقديم عماد للوناسة والترفيه مع العائلة
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       بيانات التحديات الـ 15:
+       - 5 أسئلة دينية (religious)
+       - 5 تحديات أوجد الاختلاف تفاعلية بـ SVG (spot)
+       - 5 أسئلة تاريخية (historical)
+       ===================================================================== */
+    const CHALLENGES = [
+      // ---------------- 5 أسئلة دينية ----------------
+      {
+        id: 1,
+        type: 'mcq',
+        section: 'religious',
+        sectionLabel: 'سؤال ديني',
+        question: 'ما السورة التي تضم «آية الكرسي» وتُعد أطول سورة في القرآن الكريم؟',
+        hint: 'تأتي مباشرة بعد سورة الفاتحة وتبدأ بحروف «الم».',
+        options: ['سورة البقرة', 'سورة آل عمران', 'سورة النساء', 'سورة المائدة'],
+        correctIndex: 0,
+        note: 'تقع آية الكرسي في سورة البقرة وهي الآية رقم (255).'
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        section: 'religious',
+        sectionLabel: 'سؤال ديني',
+        question: 'ما اسم الطهارة البديلة عن الوضوء أو الغسل عند فقد الماء أو العجز عن استعماله؟',
+        hint: 'تكون بالصعيد الطيب (التراب الطاهر) بمسح الوجه واليدين.',
+        options: ['المسح على الجورب', 'التيمم', 'الجمع بين الصلاتين', 'الغسل المستحب'],
+        correctIndex: 1,
+        note: 'شرع الله التيمم تيسيرًا عند عدم وجود الماء أو تعذر استعماله.'
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        section: 'religious',
+        sectionLabel: 'سؤال ديني',
+        question: 'من هو الصحابي الذي أشار بحفر الخندق حول المدينة المنورة في غزوة الأحزاب؟',
+        hint: 'صحابي جليل من أصل فارسي، اشتهرت رحلته في طلب الحق.',
+        options: ['سلمان الفارسي رضي الله عنه', 'أنس بن مالك رضي الله عنه', 'بلال بن رباح رضي الله عنه', 'عمار بن ياسر رضي الله عنه'],
+        correctIndex: 0,
+        note: 'أشار سلمان الفارسي رضي الله عنه بحفر الخندق لحماية المدينة المنورة.'
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        section: 'religious',
+        sectionLabel: 'سؤال ديني',
+        question: 'كم عدد ركعات صلاة الجمعة المفروضة؟',
+        hint: 'هي نصف عدد ركعات صلاة الظهر وتُصلى جهرًا.',
+        options: ['أربع ركعات', 'ثلاث ركعات', 'ركعتان', 'ركعة واحدة'],
+        correctIndex: 2,
+        note: 'صلاة الجمعة ركعتان جهرًا وتسبقها خطبتان.'
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        section: 'religious',
+        sectionLabel: 'سؤال ديني',
+        question: 'ما الركن الثالث من أركان الإسلام الخمسة بعد الشهادتين وإقام الصلاة؟',
+        hint: 'فريضة مالية واجبة تُصرف لمستحقيها بشروطها الشرعية.',
+        options: ['صوم رمضان', 'إيتاء الزكاة', 'حج البيت', 'صلة الرحم'],
+        correctIndex: 1,
+        note: 'إيتاء الزكاة هو الركن الثالث من أركان الإسلام الخمسة.'
+      },
+
+      // ---------------- 5 تحديات أوجد الاختلاف (SVG تفاعلي) ----------------
+      {
+        id: 6,
+        type: 'spot',
+        section: 'spot',
+        sectionLabel: 'أوجد الاختلاف',
+        question: 'قارن بين المشهد (أ) والمشهد (ب) واضغط على العنصر المختلف في المشهد (ب):',
+        hint: 'انظر إلى السماء في أعلى اليسار؛ تغيّر الهلال إلى شمس في المشهد (ب).',
+        sceneATitle: 'المشهد (أ) — المرجع',
+        sceneBTitle: 'المشهد (ب) — اضغط على الاختلاف',
+        skyA: '#1d3557',
+        skyB: '#264653',
+        groundA: '#d8c39e',
+        groundB: '#cbb48c',
+        hotspots: [
+          { id: 'moon-sun', label: 'الهلال في السماء', x: 24, y: 27, r: 10.5, glyphA: '🌙', glyphB: '☀️', isDiff: true },
+          { id: 'star', label: 'النجمة', x: 75, y: 25, r: 9.5, glyphA: '⭐', glyphB: '⭐', isDiff: false },
+          { id: 'palm', label: 'النخلة', x: 26, y: 71, r: 10.5, glyphA: '🌴', glyphB: '🌴', isDiff: false },
+          { id: 'hill', label: 'الجبل', x: 74, y: 71, r: 10.5, glyphA: '⛰️', glyphB: '⛰️', isDiff: false }
+        ],
+        diffSummary: 'في المشهد (ب) تغيّر الهلال (🌙) في الأعلى إلى شمس (☀️).',
+        note: 'العنصر المختلف هو تحوّل الهلال في أعلى يسار المشهد (ب) إلى شمس.'
+      },
+      {
+        id: 7,
+        type: 'spot',
+        section: 'spot',
+        sectionLabel: 'أوجد الاختلاف',
+        question: 'اكتشف الاختلاف في جلسة الضيافة واضغط على العنصر المختلف في المشهد (ب):',
+        hint: 'ركّز على المشروب في أعلى اليسار؛ تحوّل فنجان القهوة إلى كوب شاي.',
+        sceneATitle: 'المشهد (أ) — المرجع',
+        sceneBTitle: 'المشهد (ب) — اضغط على الاختلاف',
+        skyA: '#f8ede3',
+        skyB: '#f2e4d5',
+        groundA: '#e6ccb2',
+        groundB: '#ddb892',
+        hotspots: [
+          { id: 'drink', label: 'فنجان القهوة', x: 24, y: 28, r: 10.5, glyphA: '☕', glyphB: '🍵', isDiff: true },
+          { id: 'berry', label: 'الضيافة', x: 74, y: 28, r: 10, glyphA: '🫐', glyphB: '🫐', isDiff: false },
+          { id: 'book', label: 'الكتاب', x: 25, y: 71, r: 10.5, glyphA: '📘', glyphB: '📘', isDiff: false },
+          { id: 'lantern', label: 'الفانوس', x: 74, y: 71, r: 10.5, glyphA: '🏮', glyphB: '🏮', isDiff: false }
+        ],
+        diffSummary: 'في المشهد (ب) تغيّر فنجان القهوة (☕) إلى كوب شاي (🍵).',
+        note: 'الاختلاف هو تغيّر فنجان القهوة في المشهد (ب) إلى كوب شاي.'
+      },
+      {
+        id: 8,
+        type: 'spot',
+        section: 'spot',
+        sectionLabel: 'أوجد الاختلاف',
+        question: 'أوجد الاختلاف في مشهد الرحلة واضغط على العنصر المختلف في المشهد (ب):',
+        hint: 'انظر إلى أسفل الوسط؛ تم استبدال الجمل بحصان في المشهد (ب).',
+        sceneATitle: 'المشهد (أ) — المرجع',
+        sceneBTitle: 'المشهد (ب) — اضغط على الاختلاف',
+        skyA: '#e0f2fe',
+        skyB: '#dbeafe',
+        groundA: '#f5deb3',
+        groundB: '#ecd19e',
+        hotspots: [
+          { id: 'compass', label: 'البوصلة', x: 24, y: 27, r: 10, glyphA: '🧭', glyphB: '🧭', isDiff: false },
+          { id: 'map', label: 'الخريطة', x: 74, y: 27, r: 10, glyphA: '🗺️', glyphB: '🗺️', isDiff: false },
+          { id: 'mount', label: 'المركب السفلي', x: 50, y: 72, r: 11, glyphA: '🐪', glyphB: '🐎', isDiff: true }
+        ],
+        diffSummary: 'في المشهد (ب) تغيّر الجمل (🐪) في الأسفل إلى حصان (🐎).',
+        note: 'الاختلاف في المشهد (ب) هو تبدّل الجمل في الأسفل إلى حصان.'
+      },
+      {
+        id: 9,
+        type: 'spot',
+        section: 'spot',
+        sectionLabel: 'أوجد الاختلاف',
+        question: 'أوجد الاختلاف بين المشهدين واضغط على العنصر المختلف في المشهد (ب):',
+        hint: 'قارن الرموز العلوية؛ تغيّر قلم الحبر إلى فرشاة في المشهد (ب).',
+        sceneATitle: 'المشهد (أ) — المرجع',
+        sceneBTitle: 'المشهد (ب) — اضغط على الاختلاف',
+        skyA: '#eef6ee',
+        skyB: '#e4f0e4',
+        groundA: '#d9e7d8',
+        groundB: '#cde0cc',
+        hotspots: [
+          { id: 'scroll', label: 'المخطوطة', x: 25, y: 28, r: 10, glyphA: '📜', glyphB: '📜', isDiff: false },
+          { id: 'pen', label: 'قلم الكتابة', x: 75, y: 28, r: 10.5, glyphA: '✒️', glyphB: '🖌️', isDiff: true },
+          { id: 'globe', label: 'الكرة الأرضية', x: 50, y: 72, r: 11, glyphA: '🌍', glyphB: '🌍', isDiff: false }
+        ],
+        diffSummary: 'في المشهد (ب) تغيّر قلم الحبر (✒️) إلى فرشاة (🖌️).',
+        note: 'الاختلاف هو تغيّر قلم الكتابة في أعلى يمين المشهد (ب) إلى فرشاة.'
+      },
+      {
+        id: 10,
+        type: 'spot',
+        section: 'spot',
+        sectionLabel: 'أوجد الاختلاف',
+        question: 'اكتشف الاختلاف في مشهد ختام الجولة واضغط على العنصر المختلف في المشهد (ب):',
+        hint: 'انظر إلى رمز التكريم في أعلى اليمين؛ تغيّر الوسام إلى نيشان.',
+        sceneATitle: 'المشهد (أ) — المرجع',
+        sceneBTitle: 'المشهد (ب) — اضغط على الاختلاف',
+        skyA: '#fef9e7',
+        skyB: '#fcf3cf',
+        groundA: '#f9e79f',
+        groundB: '#f7dc6f',
+        hotspots: [
+          { id: 'trophy', label: 'الكأس', x: 25, y: 28, r: 10, glyphA: '🏆', glyphB: '🏆', isDiff: false },
+          { id: 'medal', label: 'الوسام', x: 75, y: 28, r: 10.5, glyphA: '🏅', glyphB: '🎖️', isDiff: true },
+          { id: 'sparkle', label: 'البهجة', x: 50, y: 72, r: 11, glyphA: '✨', glyphB: '✨', isDiff: false }
+        ],
+        diffSummary: 'في المشهد (ب) تغيّر الوسام (🏅) إلى نيشان (🎖️).',
+        note: 'الاختلاف في المشهد (ب) هو تغيّر الوسام في الأعلى إلى نيشان.'
+      },
+
+      // ---------------- 5 أسئلة تاريخية ----------------
+      {
+        id: 11,
+        type: 'mcq',
+        section: 'historical',
+        sectionLabel: 'سؤال تاريخي',
+        question: 'من هو الصحابي الذي قاد المسلمين في معركة «القادسية» في عهد عمر بن الخطاب رضي الله عنه؟',
+        hint: 'هو أول من رمى بسهم في سبيل الله ومن العشرة المبشرين بالجنة.',
+        options: ['خالد بن الوليد', 'سعد بن أبي وقاص', 'عمرو بن العاص', 'أبو عبيدة بن الجراح'],
+        correctIndex: 1,
+        note: 'قاد سعد بن أبي وقاص رضي الله عنه معركة القادسية في عهد عمر بن الخطاب رضي الله عنه.'
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        section: 'historical',
+        sectionLabel: 'سؤال تاريخي',
+        question: 'ما اسم المركز العلمي الشهير للترجمة والعلوم الذي ازدهر في بغداد خلال العصر العباسي؟',
+        hint: 'اسمه يبدأ بكلمة «بيت...» ويرتبط بالحكمة والعلم.',
+        options: ['بيت الحكمة', 'دار القضاء', 'ديوان الرسائل', 'قصر البديع'],
+        correctIndex: 0,
+        note: 'اشتهر «بيت الحكمة» في بغداد كحاضرة علمية للترجمة والبحث في العصر العباسي.'
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        section: 'historical',
+        sectionLabel: 'سؤال تاريخي',
+        question: 'ما المدينة التي كانت عاصمة للدولة الأموية في بلاد الشام؟',
+        hint: 'تُلقب بـ«فيحاء الشام» وتُعد من أقدم المدن العريقة.',
+        options: ['الكوفة', 'بغداد', 'دمشق', 'القيروان'],
+        correctIndex: 2,
+        note: 'كانت دمشق عاصمة الدولة الأموية طوال عهدها في المشرق.'
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        section: 'historical',
+        sectionLabel: 'سؤال تاريخي',
+        question: 'من هو القائد المسلم الذي انتصر في معركة «حطين» سنة 583هـ ومهّد لاسترداد القدس؟',
+        hint: 'مؤسس الدولة الأيوبية واشتهر بشهامته وعدله.',
+        options: ['نور الدين زنكي', 'صلاح الدين الأيوبي', 'قطز', 'سيف الدين قلاوون'],
+        correctIndex: 1,
+        note: 'انتصر صلاح الدين الأيوبي في معركة حطين عام 583هـ / 1187م.'
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        section: 'historical',
+        sectionLabel: 'سؤال تاريخي',
+        question: 'من هو القائد المسلم الذي عبر المضيق المعروف باسمه وفتح معظم الأندلس سنة 92هـ؟',
+        hint: 'يرتبط اسمه بجبل طارق في عهد الخليفة الوليد بن عبد الملك.',
+        options: ['قتيبة بن مسلم', 'موسى بن نصير', 'طارق بن زياد', 'عقبة بن نافع'],
+        correctIndex: 2,
+        note: 'عبر طارق بن زياد المضيق وفتح الأندلس سنة 92هـ.'
+      }
+    ];
+
+    /* =====================================================================
+       حالة التطبيق
+       ===================================================================== */
+    const state = {
+      screen: 'start', // 'start' | 'play' | 'end'
+      nickname: 'ضيف الخميس',
+      predictedScore: 10,
+      currentIndex: 0,
+      answers: Array(CHALLENGES.length).fill(null),
+      openHints: new Set(),
+      inviteOpen: false
+    };
+
+    /* =====================================================================
+       أدوات مساعدة للتنبيهات والنسخ
+       ===================================================================== */
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      const text = document.getElementById('toastText');
+      if (!bar || !text) return;
+      text.textContent = msg;
+      bar.hidden = false;
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        bar.hidden = true;
+      }, 3600);
+    }
+
+    function hideToast() {
+      const bar = document.getElementById('toastBar');
+      if (bar) bar.hidden = true;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function copyToClipboard(text, successMessage) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+
+      if (copied) {
+        showToast(successMessage);
+        return;
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMessage),
+          () => showToast('تعذّر النسخ التلقائي؛ يمكنك تحديد النص ونسخه يدويًا.')
+        );
+      } else {
+        showToast('تعذّر النسخ التلقائي؛ يمكنك تحديد النص ونسخه يدويًا.');
+      }
+    }
+
+    function getShareLinkForMessage() {
+      const href = window.location && window.location.href ? window.location.href : '';
+      if (/^https?:\/\//i.test(href)) {
+        return href;
+      }
+      return '[الصق رابط الفعالية المباشر بعد رفعه على استضافة ويب]';
+    }
+
+    function buildFamilyInviteText() {
+      const link = getShareLinkForMessage();
+      return [
+        '🌙 *فعالية يوم الخميس* 🌿✨',
+        'من إعداد وتقديم: *عماد* — للوناسة والترفيه مع العائلة 😄🎉',
+        '',
+        'تحدي خفيف وممتع من *15 فقرة*:',
+        '• 📖 5 أسئلة دينية',
+        '• 🔍 5 تحديات أوجد الاختلاف',
+        '• 🏛️ 5 أسئلة تاريخية',
+        '',
+        'اكتب *اسمك المستعار* وحدد *توقعك من 15* ثم ابدأ وشاركنا نتيجتك في القروب!',
+        '🔗 الرابط: ' + link
+      ].join('\n');
+    }
+
+    function toggleOrCopyInviteBox() {
+      state.inviteOpen = !state.inviteOpen;
+      renderInviteBox();
+      if (state.inviteOpen) {
+        copyToClipboard(
+          buildFamilyInviteText(),
+          'تم إظهار ونسخ رسالة قروب العائلة! إذا فتحت الملف محليًا فاستبدل مكان الرابط برابط الاستضافة المباشر.'
+        );
+      }
+    }
+
+    function copyFamilyInviteMessage() {
+      copyToClipboard(
+        buildFamilyInviteText(),
+        'تم نسخ رسالة قروب العائلة بنجاح!'
+      );
+    }
+
+    function renderInviteBox() {
+      const box = document.getElementById('inviteBox');
+      const preview = document.getElementById('inviteTextPreview');
+      if (!box || !preview) return;
+      box.hidden = !state.inviteOpen;
+      preview.textContent = buildFamilyInviteText();
+    }
+
+    /* =====================================================================
+       منطق بدء اللعبة، الإجابة، التلميحات، والنتائج
+       ===================================================================== */
+    function handleStartSubmit(event) {
+      event.preventDefault();
+      const nameEl = document.getElementById('nicknameInput');
+      const predEl = document.getElementById('predictedInput');
+
+      const cleanName = nameEl ? nameEl.value.trim() : '';
+      state.nickname = cleanName || 'ضيف الخميس';
+
+      const parsedPred = predEl ? parseInt(predEl.value, 10) : 10;
+      if (Number.isNaN(parsedPred) || parsedPred < 0 || parsedPred > 15) {
+        showToast('اختر أو اكتب توقعًا بين 0 و 15.');
+        return;
+      }
+      state.predictedScore = parsedPred;
+
+      startFreshRound();
+    }
+
+    function pickPredictedScore(val) {
+      state.predictedScore = val;
+      const predEl = document.getElementById('predictedInput');
+      if (predEl) predEl.value = String(val);
+      render();
+    }
+
+    function startFreshRound() {
+      state.screen = 'play';
+      state.currentIndex = 0;
+      state.answers = Array(CHALLENGES.length).fill(null);
+      state.openHints = new Set();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToStart() {
+      state.screen = 'start';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function chooseMcqOption(idx) {
+      state.answers[state.currentIndex] = idx;
+      render();
+    }
+
+    function chooseSpotHotspot(spotId) {
+      state.answers[state.currentIndex] = spotId;
+      render();
+    }
+
+    function toggleHint(id) {
+      if (state.openHints.has(id)) {
+        state.openHints.delete(id);
+      } else {
+        state.openHints.add(id);
+      }
+      render();
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function goNext() {
+      const item = CHALLENGES[state.currentIndex];
+      if (state.answers[state.currentIndex] === null) {
+        showToast(
+          item.type === 'spot'
+            ? 'اضغط على العنصر المختلف في المشهد (ب) أولًا قبل الانتقال.'
+            : 'اختر إجابة أولًا قبل الانتقال للفقرة التالية.'
+        );
+        return;
+      }
+
+      if (state.currentIndex < CHALLENGES.length - 1) {
+        state.currentIndex += 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        state.screen = 'end';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function isCorrectAnswer(item, ans) {
+      if (ans === null || ans === undefined) return false;
+      if (item.type === 'spot') {
+        const spot = item.hotspots.find((h) => h.id === ans);
+        return Boolean(spot && spot.isDiff);
+      }
+      return ans === item.correctIndex;
+    }
+
+    function computeSummary() {
+      let totalCorrect = 0;
+      let relCorrect = 0;
+      let relTotal = 0;
+      let spotCorrect = 0;
+      let spotTotal = 0;
+      let hisCorrect = 0;
+      let hisTotal = 0;
+
+      CHALLENGES.forEach((item, idx) => {
+        const ok = isCorrectAnswer(item, state.answers[idx]);
+        if (ok) totalCorrect += 1;
+
+        if (item.section === 'religious') {
+          relTotal += 1;
+          if (ok) relCorrect += 1;
+        } else if (item.section === 'spot') {
+          spotTotal += 1;
+          if (ok) spotCorrect += 1;
+        } else {
+          hisTotal += 1;
+          if (ok) hisCorrect += 1;
+        }
+      });
+
+      return {
+        totalCorrect,
+        total: CHALLENGES.length,
+        relCorrect,
+        relTotal,
+        spotCorrect,
+        spotTotal,
+        hisCorrect,
+        hisTotal
+      };
+    }
+
+    function buildPredictionFeedback(actual, predicted) {
+      const diff = actual - predicted;
+      const absDiff = Math.abs(diff);
+
+      if (diff === 0) {
+        return {
+          badge: 'توقع مضبوط 100%! 🎯',
+          detail: `توقعت (${predicted} من 15) وحققت (${actual} من 15) بالضبط.`,
+          closing: `يا سلام عليك يا ${state.nickname}! قراءة ممتازة وثقة في محلها، وخميسك عامر بالوناسة والضحكة مع العائلة — أخوك عماد.`
+        };
+      }
+      if (diff > 0) {
+        return {
+          badge: `تجاوزت التوقع بـ (+${diff}) 🚀`,
+          detail: `توقعت (${predicted} من 15) وتفوقت على توقعك محرزًا (${actual} من 15).`,
+          closing: `كفو يا ${state.nickname}! فاجأت التوقعات ورفعت سقف المنافسة في جلسة الخميس، الله يديم الوناسة — عماد.`
+        };
+      }
+      if (absDiff <= 2) {
+        return {
+          badge: `قريب جدًا من التوقع (فارق ${absDiff}) ✨`,
+          detail: `توقعت (${predicted} من 15) وكانت نتيجتك (${actual} من 15).`,
+          closing: `قريب جدًا يا ${state.nickname}! خطوة بسيطة وتطابق التوقع، والأهم الوناسة والجمعة الحلوة — عماد.`
+        };
+      }
+      return {
+        badge: `أقل من التوقع (فارق ${absDiff}) 😄`,
+        detail: `توقعت (${predicted} من 15) وكانت نتيجتك (${actual} من 15).`,
+        closing: `ولا يهمك يا ${state.nickname}! التوقعات للوناسة والترفيه، وجولة ثانية ترد فيها الاعتبار بكل حماس — عماد.`
+      };
+    }
+
+    function buildResultShareText() {
+      const s = computeSummary();
+      const pf = buildPredictionFeedback(s.totalCorrect, state.predictedScore);
+      return [
+        '🌙 *نتيجتي في فعالية يوم الخميس* (تقديم: عماد — للوناسة والترفيه مع العائلة)',
+        `الاسم المستعار: ${state.nickname}`,
+        `التوقع: ${state.predictedScore} من 15 | النتيجة: ${s.totalCorrect} من ${s.total}`,
+        `المقارنة: ${pf.badge}`,
+        `• 📖 الأسئلة الدينية: ${s.relCorrect}/${s.relTotal}`,
+        `• 🔍 أوجد الاختلاف: ${s.spotCorrect}/${s.spotTotal}`,
+        `• 🏛️ الأسئلة التاريخية: ${s.hisCorrect}/${s.hisTotal}`,
+        `💬 ${pf.closing}`
+      ].join('\n');
+    }
+
+    function copyResultSummary() {
+      copyToClipboard(
+        buildResultShareText(),
+        'تم نسخ نتيجة فعالية يوم الخميس للقروب بنجاح!'
+      );
+    }
+
+    /* =====================================================================
+       رسم الشاشات الثلاث (البداية، اللعب، الختام)
+       ===================================================================== */
+    function renderStartScreen() {
+      const quickScores = [5, 8, 10, 12, 15];
+      const nameVal = state.nickname === 'ضيف الخميس' ? '' : escapeHtml(state.nickname);
+
+      return `
+        <section class="game-card">
+          <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;color:var(--ink);">
+            جاهز لتحدي مساء الخميس مع العائلة؟
+          </h2>
+          <p style="margin:0 0 22px;color:var(--muted);font-size:15px;">
+            اكتب اسمك المستعار واختر توقعك لنتيجتك من <strong>15</strong> قبل أن تبدأ. الفعالية تضم <strong>5 أسئلة دينية</strong>، و<strong>5 تحديات أوجد الاختلاف</strong>، و<strong>5 أسئلة تاريخية</strong>.
+          </p>
+
+          <form onsubmit="handleStartSubmit(event)">
+            <div class="field-group">
+              <label for="nicknameInput" class="field-label">الاسم المستعار</label>
+              <input
+                id="nicknameInput"
+                type="text"
+                maxlength="28"
+                class="text-input"
+                value="${nameVal}"
+                placeholder="مثال: راعي الخميس (الافتراضي: ضيف الخميس)"
+              />
+            </div>
+
+            <div class="field-group">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
+                <label for="predictedInput" class="field-label" style="margin:0;">توقع النتيجة من 15</label>
+                <span class="purpose-tag">توقعك: ${state.predictedScore} / 15</span>
+              </div>
+              <input
+                id="predictedInput"
+                type="number"
+                min="0"
+                max="15"
+                class="number-input"
+                value="${state.predictedScore}"
+                oninput="state.predictedScore = Math.max(0, Math.min(15, parseInt(this.value || '0', 10) || 0));"
+              />
+              <div class="quick-pills">
+                ${quickScores
+                  .map(
+                    (n) => `
+                      <button
+                        type="button"
+                        class="pill-btn ${state.predictedScore === n ? 'active' : ''}"
+                        onclick="pickPredictedScore(${n})"
+                      >
+                        ${n} من 15
+                      </button>
+                    `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;">
+              <button type="submit" class="btn btn-primary" style="flex:1;min-width:200px;">
+                ابدأ التحدي الآن ←
+              </button>
+              <button type="button" class="btn btn-gold" onclick="toggleOrCopyInviteBox()">
+                نسخ رسالة قروب العائلة
+              </button>
+            </div>
+          </form>
+
+          <div class="helper-note">
+            💡 <strong>ملاحظة مشاركة الرابط المباشر:</strong> لكي يفتح الرابط مباشرة عند الجميع في قروب العائلة بدون أخطاء، ارفع هذا الملف (<code>index.html</code>) على استضافة ويب ثابتة مجانية (مثل Netlify Drop أو GitHub Pages)، ثم انسخ رابط <code>https://</code> الناتج وضعه في رسالة القروب.
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSpotSceneSvg(item, side, chosenId) {
+      const isSceneB = side === 'B';
+      const sky = isSceneB ? item.skyB : item.skyA;
+      const ground = isSceneB ? item.groundB : item.groundA;
+
+      return `
+        <div class="scene-panel ${isSceneB ? 'interactive' : ''}">
+          <div class="scene-header">
+            <span>${escapeHtml(isSceneB ? item.sceneBTitle : item.sceneATitle)}</span>
+            <span>${isSceneB ? 'تفاعلي' : 'أساسي'}</span>
+          </div>
+          <svg viewBox="0 0 100 92" class="scene-svg" role="img" aria-label="${escapeHtml(isSceneB ? item.sceneBTitle : item.sceneATitle)}">
+            <rect x="0" y="0" width="100" height="54" fill="${sky}" />
+            <rect x="0" y="54" width="100" height="38" fill="${ground}" />
+            <line x1="0" y1="54" x2="100" y2="54" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.9" />
+
+            ${item.hotspots
+              .map((spot) => {
+                const glyph = isSceneB ? spot.glyphB : spot.glyphA;
+                const isChosen = isSceneB && chosenId === spot.id;
+
+                if (!isSceneB) {
+                  return `
+                    <g transform="translate(${spot.x}, ${spot.y})">
+                      <circle cx="0" cy="0" r="${spot.r}" fill="#ffffff" fill-opacity="0.92" stroke="#d5cab7" stroke-width="0.9" />
+                      <text x="0" y="3.8" text-anchor="middle" font-size="11.5">${glyph}</text>
+                    </g>
+                  `;
+                }
+
+                return `
+                  <g
+                    class="hotspot-group"
+                    transform="translate(${spot.x}, ${spot.y})"
+                    role="button"
+                    tabindex="0"
+                    aria-label="${escapeHtml(spot.label)}"
+                    onclick="chooseSpotHotspot('${spot.id}')"
+                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();chooseSpotHotspot('${spot.id}');}"
+                  >
+                    <circle
+                      cx="0"
+                      cy="0"
+                      r="${spot.r}"
+                      fill="${isChosen ? '#d1fae5' : '#ffffff'}"
+                      fill-opacity="0.97"
+                      stroke="${isChosen ? '#0f5132' : '#c2921e'}"
+                      stroke-width="${isChosen ? '2.1' : '1.2'}"
+                    />
+                    <text x="0" y="3.8" text-anchor="middle" font-size="11.5">${glyph}</text>
+                  </g>
+                `;
+              })
+              .join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderPlayScreen() {
+      const item = CHALLENGES[state.currentIndex];
+      const ans = state.answers[state.currentIndex];
+      const hintShown = state.openHints.has(item.id);
+      const pct = Math.round(((state.currentIndex + 1) / CHALLENGES.length) * 100);
+
+      let badgeClass = 'cat-religious';
+      let badgeIcon = '📖';
+      if (item.section === 'spot') {
+        badgeClass = 'cat-spot';
+        badgeIcon = '🔍';
+      } else if (item.section === 'historical') {
+        badgeClass = 'cat-historical';
+        badgeIcon = '🏛️';
+      }
+
+      let spotFeedbackHtml = '';
+      if (item.type === 'spot') {
+        if (!ans) {
+          spotFeedbackHtml = `
+            <div class="spot-feedback">
+              اضغط على العنصر الذي تغيّر في <strong>المشهد (ب)</strong> لتحديد إجابتك.
+            </div>
+          `;
+        } else {
+          const picked = item.hotspots.find((h) => h.id === ans);
+          const rightSpot = Boolean(picked && picked.isDiff);
+          spotFeedbackHtml = `
+            <div class="spot-feedback ${rightSpot ? 'good' : 'try-again'}">
+              ${
+                rightSpot
+                  ? `✓ أحسنت! حددت <strong>${escapeHtml(picked.label)} (${picked.glyphB})</strong> وهو الاختلاف الصحيح في المشهد (ب).`
+                  : `✕ اخترت <strong>${escapeHtml(picked ? picked.label : '')} (${picked ? picked.glyphB : ''})</strong> وهو متطابق في المشهدين؛ جرّب عنصرًا آخر في المشهد (ب) أو استخدم التلميح.`
+              }
+            </div>
+          `;
+        }
+      }
+
+      const letters = ['أ', 'ب', 'ج', 'د'];
+
+      return `
+        <section class="game-card">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>الفقرة ${state.currentIndex + 1} من ${CHALLENGES.length} • ${escapeHtml(state.nickname)}</span>
+              <span>توقعك: ${state.predictedScore}/15 • ${pct}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="q-toolbar">
+            <span class="cat-badge ${badgeClass}">${badgeIcon} ${escapeHtml(item.sectionLabel)}</span>
+            <button type="button" class="btn btn-gold" style="min-height:38px;padding:7px 14px;font-size:13px;" onclick="toggleHint(${item.id})">
+              <span>💡</span>
+              <span>${hintShown ? 'إخفاء التلميح' : 'تلميح'}</span>
+            </button>
+          </div>
+
+          ${
+            hintShown
+              ? `<div class="hint-box"><strong>تلميح:</strong> ${escapeHtml(item.hint)}</div>`
+              : ''
+          }
+
+          <h2 class="question-text">${escapeHtml(item.question)}</h2>
+
+          ${
+            item.type === 'spot'
+              ? `
+                <div class="scenes-grid">
+                  ${renderSpotSceneSvg(item, 'A', ans)}
+                  ${renderSpotSceneSvg(item, 'B', ans)}
+                </div>
+                ${spotFeedbackHtml}
+              `
+              : `
+                <div class="options-list" role="radiogroup" aria-label="خيارات السؤال">
+                  ${item.options
+                    .map((opt, i) => {
+                      const active = ans === i;
+                      return `
+                        <button
+                          type="button"
+                          class="option-btn ${active ? 'selected' : ''}"
+                          onclick="chooseMcqOption(${i})"
+                        >
+                          <span class="option-letter">${letters[i] || i + 1}</span>
+                          <span>${escapeHtml(opt)}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `
+          }
+
+          <div class="nav-bar">
+            <button type="button" class="btn btn-outline" onclick="goPrev()" ${state.currentIndex === 0 ? 'disabled' : ''}>
+              السابق
+            </button>
+            <button type="button" class="btn btn-primary" onclick="goNext()">
+              ${state.currentIndex === CHALLENGES.length - 1 ? 'عرض النتيجة النهائية' : 'التالي ←'}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEndScreen() {
+      const s = computeSummary();
+      const pf = buildPredictionFeedback(s.totalCorrect, state.predictedScore);
+
+      return `
+        <section class="game-card">
+          <div class="result-hero">
+            <div>
+              <span class="cat-badge cat-historical" style="margin-bottom:8px;">
+                اللاعب: ${escapeHtml(state.nickname)}
+              </span>
+              <h2 style="margin:0 0 4px;font-size:24px;font-weight:800;color:var(--ink);">
+                نتيجتك في فعالية يوم الخميس
+              </h2>
+              <p style="margin:0;color:var(--muted);font-size:14px;">
+                إعداد وتقديم عماد • للوناسة والترفيه مع العائلة
+              </p>
+            </div>
+            <div class="score-box">
+              <div style="font-size:12.5px;font-weight:800;color:var(--muted);">النتيجة الفعلية</div>
+              <div class="score-number">${s.totalCorrect} <span style="font-size:18px;color:var(--muted);">/ ${s.total}</span></div>
+            </div>
+          </div>
+
+          <div class="prediction-card">
+            <div class="prediction-top">
+              <strong style="font-size:14.5px;color:var(--ink);">توقعك كان: ${state.predictedScore} من ${s.total}</strong>
+              <span class="prediction-status">${escapeHtml(pf.badge)}</span>
+            </div>
+            <div style="font-size:14px;font-weight:700;color:var(--ink);">${escapeHtml(pf.detail)}</div>
+            <p class="emad-closing">💬 ${escapeHtml(pf.closing)}</p>
+          </div>
+
+          <div class="breakdown-grid">
+            <div class="breakdown-tile rel">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--emerald-dark);">📖 الأسئلة الدينية</div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);">5 فقرات</div>
+              </div>
+              <div class="breakdown-val">${s.relCorrect}/${s.relTotal}</div>
+            </div>
+
+            <div class="breakdown-tile spt">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--sky-ink);">🔍 أوجد الاختلاف</div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);">5 فقرات</div>
+              </div>
+              <div class="breakdown-val">${s.spotCorrect}/${s.spotTotal}</div>
+            </div>
+
+            <div class="breakdown-tile his">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:var(--gold-dark);">🏛️ الأسئلة التاريخية</div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);">5 فقرات</div>
+              </div>
+              <div class="breakdown-val">${s.hisCorrect}/${s.hisTotal}</div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" style="flex:1;min-width:170px;" onclick="copyResultSummary()">
+              <span>📋</span>
+              <span>نسخ النتيجة للقروب</span>
+            </button>
+            <button type="button" class="btn btn-gold" onclick="startFreshRound()">
+              🔄 العب مرة أخرى
+            </button>
+            <button type="button" class="btn btn-outline" onclick="returnToStart()">
+              👤 لاعب جديد / تعديل التوقع
+            </button>
+          </div>
+
+          <h3 style="margin:8px 0 4px;font-size:18px;font-weight:800;color:var(--ink);">مراجعة الفقرات الـ 15</h3>
+          <div class="review-list">
+            ${CHALLENGES.map((item, idx) => {
+              const ans = state.answers[idx];
+              const ok = isCorrectAnswer(item, ans);
+
+              let pickedLabel = 'لم يتم الاختيار';
+              let rightLabel = '';
+
+              if (item.type === 'spot') {
+                const pickedSpot = item.hotspots.find((h) => h.id === ans);
+                pickedLabel = pickedSpot ? `${pickedSpot.label} (${pickedSpot.glyphB})` : 'لم يتم التحديد';
+                rightLabel = item.diffSummary;
+              } else {
+                pickedLabel = ans !== null ? item.options[ans] : 'لم يتم الاختيار';
+                rightLabel = item.options[item.correctIndex];
+              }
+
+              return `
+                <article class="review-item ${ok ? 'ok' : 'no'}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span style="font-size:12.5px;font-weight:800;color:var(--muted);">فقرة ${idx + 1} • ${escapeHtml(item.sectionLabel)}</span>
+                    <span style="font-size:13px;font-weight:800;color:${ok ? 'var(--emerald-dark)' : 'var(--rose-ink)'};">
+                      ${ok ? '✓ صحيحة' : '✕ تحتاج مراجعة'}
+                    </span>
+                  </div>
+                  <div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:6px;">${escapeHtml(item.question)}</div>
+                  <div style="font-size:13.5px;font-weight:700;color:${ok ? 'var(--emerald-dark)' : 'var(--rose-ink)'};">
+                    اختيارك: ${escapeHtml(pickedLabel)}
+                  </div>
+                  ${
+                    !ok
+                      ? `<div style="font-size:13.5px;font-weight:700;color:var(--emerald-dark);margin-top:3px;">الحل الصحيح: ${escapeHtml(rightLabel)}</div>`
+                      : ''
+                  }
+                  <div style="font-size:13px;color:var(--muted);margin-top:5px;">${escapeHtml(item.note)}</div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById('mainContent');
+      if (!main) return;
+
+      if (state.screen === 'start') {
+        main.innerHTML = renderStartScreen();
+      } else if (state.screen === 'play') {
+        main.innerHTML = renderPlayScreen();
+      } else {
+        main.innerHTML = renderEndScreen();
+      }
+
+      renderInviteBox();
+    }
+
+    render();
+  </script>
+</body>
+</html>
